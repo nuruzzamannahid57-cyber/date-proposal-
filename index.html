@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8e6e5">
+  <meta name="description" content="A little digital love letter, made just for you.">
+  <title>A little date proposal 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #573d43;
+      --muted: #8b6d73;
+      --rose: #d85e7d;
+      --rose-deep: #b84768;
+      --cream: #fffaf3;
+      --glass: rgba(255, 252, 249, .78);
+      --line: rgba(157, 87, 105, .16);
+      --shadow: 0 24px 80px rgba(126, 66, 82, .16);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(145deg, #ffe9e6 0%, #f9e6ef 42%, #fff4df 100%);
+      transition: background .35s ease, color .35s ease;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; z-index: -1; width: min(66vw, 520px); aspect-ratio: 1;
+      border-radius: 50%; filter: blur(2px); opacity: .38; pointer-events: none;
+    }
+    body::before { background: radial-gradient(circle, #ffd5dc 0, transparent 68%); top: -24%; left: -22%; }
+    body::after { background: radial-gradient(circle, #ffe8be 0, transparent 68%); bottom: -30%; right: -20%; }
+    button { font: inherit; }
+    .ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .floaty {
+      position: absolute; bottom: -50px; left: var(--x); font-size: var(--size); opacity: 0;
+      animation: drift var(--duration) linear var(--delay) infinite;
+      filter: drop-shadow(0 5px 9px rgba(177, 83, 109, .16));
+    }
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(.8); opacity: 0; }
+      12% { opacity: .55; }
+      85% { opacity: .42; }
+      100% { transform: translate3d(var(--sway), -112vh, 0) rotate(24deg) scale(1.12); opacity: 0; }
+    }
+    .theme-toggle {
+      position: fixed; z-index: 5; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+      width: 43px; height: 43px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink);
+      background: var(--glass); backdrop-filter: blur(12px); cursor: pointer; box-shadow: 0 5px 18px rgba(90, 47, 60, .1);
+    }
+    .page { z-index: 1; width: min(100%, 610px); margin: 32px auto 10px; }
+    .card {
+      position: relative; isolation: isolate; padding: clamp(25px, 7vw, 48px) clamp(20px, 7vw, 52px) 36px;
+      text-align: center; border: 1px solid rgba(255,255,255,.78); border-radius: 30px;
+      background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow); overflow: hidden; animation: intro .9s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .card::before { content:""; position:absolute; z-index:-1; inset:0; background: radial-gradient(ellipse at 50% -12%, rgba(255,255,255,.9), transparent 52%); pointer-events:none; }
+    @keyframes intro { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+    .eyebrow { margin: 0 0 7px; color: var(--rose-deep); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+    .script { margin: 0; font-family: 'Dancing Script', cursive; font-weight: 700; }
+    .intro-title { font-size: clamp(2.8rem, 12vw, 4.45rem); line-height: .98; color: var(--rose-deep); }
+    .type-note { min-height: 76px; max-width: 440px; margin: 17px auto 19px; color: var(--muted); font-size: .94rem; line-height: 1.8; }
+    .cursor { display:inline-block; width: 1px; height: 1em; margin-left: 2px; vertical-align: -.12em; background: var(--rose); animation: blink .75s steps(2) infinite; }
+    @keyframes blink { to { opacity: 0; } }
+    .photo-frame {
+      position: relative; display: grid; place-items: center; width: min(100%, 310px); aspect-ratio: 1.7 / 1;
+      margin: 0 auto 24px; border: 1px solid rgba(255,255,255,.92); border-radius: 22px; overflow: hidden;
+      color: #a16b76; font-size: .74rem; letter-spacing: .04em;
+      background: linear-gradient(135deg, rgba(255,218,224,.88), rgba(255,243,214,.9)), repeating-linear-gradient(45deg, transparent 0 12px, rgba(255,255,255,.18) 12px 13px);
+      box-shadow: 0 10px 30px rgba(194, 108, 128, .14), 0 0 34px rgba(238, 132, 153, .22);
+    }
+    .photo-frame::before { content: "♡"; position: absolute; font-size: 115px; line-height: 1; color: rgba(255,255,255,.28); transform: rotate(-12deg); }
+    .photo-frame span { position: relative; z-index: 1; padding: 7px 12px; border-radius: 99px; background: rgba(255,255,255,.53); }
+    /* To use a photo, add e.g. style="background-image:url('our-photo.jpg')" and set background-size:cover. */
+    .question-area { opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .7s ease; }
+    .question-area.ready { opacity: 1; transform: none; }
+    .bear { margin: 0 0 6px; font-size: 2.55rem; line-height: 1; animation: bob 2.3s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-7px) rotate(3deg); } }
+    .question { max-width: 490px; margin: 0 auto 9px; color: var(--ink); font-size: clamp(1.75rem, 7vw, 2.55rem); line-height: 1.2; }
+    .question.heartbeat { animation: heartbeat 1.6s ease-in-out infinite; }
+    @keyframes heartbeat { 0%,100% { transform:scale(1); } 12% { transform:scale(1.035); } 24% { transform:scale(1); } 36% { transform:scale(1.02); } }
+    .subtext { color: var(--muted); margin: 0 0 12px; font-size: .86rem; }
+    .bangla { margin: 0 0 7px; color: var(--rose-deep); font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.65rem; }
+    .button-stage { position: relative; min-height: 136px; width: 100%; max-width: 420px; margin: 0 auto; }
+    .yes-button, .no-button, .action-button {
+      border: 0; border-radius: 999px; cursor: pointer; touch-action: manipulation;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .yes-button {
+      position: absolute; z-index: 1; left: 50%; top: 4px; transform: translateX(-50%) scale(var(--yes-scale, 1));
+      min-width: 132px; padding: 13px 25px; color: white; font-weight: 700; font-size: 1.08rem;
+      background: linear-gradient(135deg, #f47a99, #d94f75); box-shadow: 0 8px 24px rgba(216, 78, 116, .34), 0 0 24px rgba(244, 122, 153, .3);
+      white-space: nowrap;
+    }
+    .yes-button:hover { box-shadow: 0 10px 30px rgba(216, 78, 116, .48), 0 0 28px rgba(244, 122, 153, .4); }
+    .no-button {
+      position: absolute; z-index: 2; left: 58%; top: 76px; min-width: 90px; padding: 9px 17px;
+      color: #806a6c; font-size: .83rem; background: rgba(255,255,255,.82); border: 1px solid var(--line);
+      box-shadow: 0 5px 16px rgba(90,47,60,.09); white-space: nowrap; user-select: none;
+    }
+    .no-button:focus-visible, .yes-button:focus-visible, .action-button:focus-visible, .theme-toggle:focus-visible { outline: 3px solid #a94362; outline-offset: 3px; }
+    .bubble {
+      position: absolute; z-index: 3; display: none; max-width: 180px; padding: 7px 11px; border-radius: 15px 15px 15px 4px;
+      color: #76515a; font-size: .71rem; background: #fff; box-shadow: 0 6px 18px rgba(104,55,68,.14); pointer-events:none;
+      animation: pop .2s ease both;
+    }
+    .bubble.show { display: block; }
+    @keyframes pop { from { opacity:0; transform:scale(.8) translateY(5px); } to { opacity:1; transform:scale(1) translateY(0); } }
+    .after-ten { display: none; margin: -4px 0 6px; color: var(--rose-deep); font-size: .84rem; font-weight: 500; }
+    .after-ten.show { display:block; animation: intro .35s ease both; }
+    .success { display: none; }
+    .success.show { display: block; animation: intro .65s ease both; }
+    .success-title { margin: 3px 0 8px; color: var(--rose-deep); font-size: clamp(2.1rem, 8vw, 3.2rem); line-height: 1.12; }
+    .success-kicker { margin: 0 0 20px; color: var(--muted); font-size: .9rem; }
+    .ticket {
+      position: relative; text-align: left; margin: 20px 0 23px; padding: 20px 21px 18px; overflow: hidden;
+      border: 1px solid rgba(214, 128, 145, .36); border-radius: 19px;
+      background: linear-gradient(120deg, rgba(255,245,238,.95), rgba(255,229,235,.92));
+      box-shadow: 0 11px 28px rgba(162, 85, 104, .12);
+    }
+    .ticket::before, .ticket::after { content:""; position:absolute; top:50%; width:24px; height:24px; border-radius:50%; background:#f8e8e8; transform:translateY(-50%); border:1px solid rgba(214,128,145,.22); }
+    .ticket::before { left:-13px; } .ticket::after { right:-13px; }
+    .ticket-top { display:flex; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px dashed rgba(184,71,104,.35); color:var(--rose-deep); font-size:.65rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .ticket-place { margin: 13px 0 4px; font-size: 1.03rem; font-weight: 600; }
+    .ticket-time { margin:0; color:var(--muted); font-size:.82rem; }
+    .admit { margin:15px 0 0; color:var(--rose-deep); font-family:'Dancing Script',cursive; font-size:1.4rem; font-weight:700; }
+    .letter { margin: 22px auto; max-width: 455px; color: var(--muted); font-family:'Dancing Script',cursive; font-size:1.47rem; line-height:1.45; }
+    .letter-line { display:block; opacity:0; transform:translateY(8px); }
+    .letter-line.visible { opacity:1; transform:none; transition:opacity .5s ease, transform .5s ease; }
+    .countdown { display:inline-block; margin: 1px 0 20px; padding: 9px 14px; border-radius:99px; color:var(--rose-deep); background:rgba(255,231,234,.75); font-size:.77rem; font-weight:600; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .action-button { display:inline-block; padding:11px 16px; color:white; font-size:.77rem; font-weight:600; text-decoration:none; background:linear-gradient(135deg,#e87991,#c95172); box-shadow:0 6px 17px rgba(216,78,116,.22); }
+    .action-button.secondary { color:var(--rose-deep); background:rgba(255,255,255,.77); border:1px solid var(--line); box-shadow:none; }
+    .action-button:hover { transform:translateY(-2px); }
+    .footer-note { margin:24px 0 0; color:rgba(120,88,94,.68); font-size:.65rem; }
+    #celebration { position:fixed; inset:0; z-index:4; width:100%; height:100%; pointer-events:none; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    body.dark {
+      color-scheme:dark; --ink:#f8e8eb; --muted:#d4b7c0; --rose:#f18da4; --rose-deep:#ff9bb0;
+      --cream:#281d27; --glass:rgba(43,31,42,.82); --line:rgba(255,203,216,.2); --shadow:0 24px 80px rgba(0,0,0,.35);
+      background:linear-gradient(145deg,#281d2b 0%,#382333 48%,#2c2835 100%);
+    }
+    body.dark::before { background:radial-gradient(circle,#713c59 0,transparent 68%); }
+    body.dark::after { background:radial-gradient(circle,#674a48 0,transparent 68%); }
+    body.dark .photo-frame { background:linear-gradient(135deg,rgba(108,62,82,.9),rgba(108,89,71,.9)); color:#f0c3cf; }
+    body.dark .photo-frame span, body.dark .no-button, body.dark .action-button.secondary { color:var(--ink); background:rgba(66,47,63,.92); }
+    body.dark .ticket { background:linear-gradient(120deg,rgba(75,48,65,.96),rgba(73,48,61,.96)); }
+    body.dark .ticket::before, body.dark .ticket::after { background:#302332; }
+    body.dark .countdown { background:rgba(114,59,79,.45); }
+    @media (prefers-color-scheme: dark) { body:not(.light) { color-scheme:dark; --ink:#f8e8eb; --muted:#d4b7c0; --rose:#f18da4; --rose-deep:#ff9bb0; --glass:rgba(43,31,42,.82); --line:rgba(255,203,216,.2); --shadow:0 24px 80px rgba(0,0,0,.35); background:linear-gradient(145deg,#281d2b 0%,#382333 48%,#2c2835 100%); } }
+    @media (max-width:380px) {
+      .card { border-radius:24px; padding-left:17px; padding-right:17px; }
+      .photo-frame { aspect-ratio:1.85 / 1; }
+      .yes-button { min-width:121px; padding-inline:19px; }
+      .no-button { min-width:83px; padding-inline:13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .ambient { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true" id="ambient"></div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+  <canvas id="celebration" aria-hidden="true"></canvas>
+  <main class="page">
+    <article class="card" aria-live="polite">
+      <p class="eyebrow">a little something for you</p>
+      <h1 class="script intro-title">For you, <span id="introName"></span> 💌</h1>
+      <p class="type-note" id="typeNote" aria-label=""></p>
+      <div class="photo-frame" aria-label="Optional photo placeholder"><span>♡ a little space for our favorite memory ♡</span></div>
+
+      <section class="question-area" id="questionArea" aria-hidden="true">
+        <p class="bear" aria-hidden="true">🧸🌹</p>
+        <h2 class="script question heartbeat" id="question"></h2>
+        <p class="subtext" id="chooseText"></p>
+        <p class="bangla" id="banglaLine"></p>
+        <p class="after-ten" id="afterTen"></p>
+        <div class="button-stage" id="buttonStage">
+          <button class="yes-button" id="yesButton" type="button">Yes 💖</button>
+          <button class="no-button" id="noButton" type="button" aria-label="No, try to catch me">No 💔</button>
+          <span class="bubble" id="bubble" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="success" id="success" aria-live="polite" aria-hidden="true">
+        <p class="eyebrow">officially my favorite answer</p>
+        <h2 class="script success-title" id="successTitle"></h2>
+        <p class="success-kicker" id="successKicker"></p>
+        <div class="ticket" aria-label="Your date ticket">
+          <div class="ticket-top"><span>DATE NIGHT</span><span>NO. 001 💕</span></div>
+          <p class="ticket-place" id="ticketPlace"></p>
+          <p class="ticket-time" id="ticketTime"></p>
+          <p class="admit" id="ticketAdmit"></p>
+        </div>
+        <div class="letter" id="letter" aria-label="A little love letter"></div>
+        <p class="countdown" id="countdown" role="timer"></p>
+        <div class="actions">
+          <a class="action-button" id="whatsappLink" href="#" target="_blank" rel="noopener">Send reply on WhatsApp 💬</a>
+          <button class="action-button secondary" id="calendarButton" type="button">Save to calendar 📅</button>
+        </div>
+      </section>
+      <p class="footer-note" id="footerNote"></p>
+    </article>
+  </main>
+
+  <script>
+    // ✏️ Edit these personal details and messages to make this page yours.
+    const HER_NAME = "Rusmia Sayed Diya";
+    const MY_NAME = "Nuruzzaman Nahid";
+    const DATE_PLACE = "Angina (China Project)";
+    const DATE_TIME = "Friday, 25th December, 5:00 PM";
+    const NICKNAME = ""; // Optional pet name; leave blank to use her first name in the note.
+    const MY_WHATSAPP_NUMBER = "8801XXXXXXXXX"; // International digits only, no +, spaces, or dashes.
+    // Local Dhaka time (UTC+06:00). Update this too if you change the date above.
+    const DATE_ISO = "2026-12-25T17:00:00+06:00";
+
+    // All user-facing copy lives here for quick editing.
+    const TEXTS = {
+      intro: "I made something small for you, because you're someone really special to me...",
+      question: "Will you go on a date with me?",
+      choose: "Choose wisely 😌",
+      bangla: "Tumi ki amar sathe date e jabe?",
+      noTeases: ["Nice try 😏", "Wrong button 🙈", "Are you sure? 🥺", "Try the other one 😘", "You can't escape me 😂", "Pretty please? 🥹", "Okay okay, now be honest 💕", "My heart is breaking 🥲"],
+      afterTen: "Diya, the No button is scared of you 😂 Just press Yes",
+      success: "Yaayyy! 🎉 I knew you'd say yes, {HER_NAME}! ❤️",
+      successKicker: "Best answer ever. Our little date is officially on!",
+      admit: "Admit one: you ❤️",
+      letter: "You make ordinary days feel special. I can't wait to spend this evening with you, laughing, talking and making a memory we'll both remember.",
+      countdown: "⏳ {TIME} until our date",
+      whatsapp: "I said YES! 💖 See you on Friday, 5 PM 🌷",
+      footer: "made with a little extra love ♡"
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const recipient = NICKNAME.trim() || HER_NAME.split(/\s+/)[0];
+    $('introName').textContent = recipient;
+    $('question').textContent = `Hey ${HER_NAME} 💕 ${TEXTS.question}`;
+    $('chooseText').textContent = TEXTS.choose;
+    $('banglaLine').textContent = TEXTS.bangla;
+    $('afterTen').textContent = TEXTS.afterTen;
+    $('successTitle').textContent = TEXTS.success.replaceAll('{HER_NAME}', HER_NAME);
+    $('successKicker').textContent = TEXTS.successKicker;
+    $('ticketPlace').textContent = `📍 ${DATE_PLACE}`;
+    $('ticketTime').textContent = `🕒 ${DATE_TIME}`;
+    $('ticketAdmit').textContent = TEXTS.admit;
+    $('footerNote').textContent = TEXTS.footer;
+
+    // The photo frame is intentionally a local placeholder; replace its background with your photo.
+    // Create a gentle, varied background drift without any image or animation library.
+    const ambient = $('ambient');
+    ['♡', '✦', '🌸', '♡', '✧', '🌷', '·', '♡', '✦', '🌸', '♡', '✧'].forEach((glyph, i) => {
+      const item = document.createElement('span');
+      item.className = 'floaty'; item.textContent = glyph;
+      item.style.setProperty('--x', `${(i * 8.7 + 4) % 100}%`);
+      item.style.setProperty('--size', `${12 + (i % 4) * 5}px`);
+      item.style.setProperty('--duration', `${12 + (i % 5) * 3}s`);
+      item.style.setProperty('--delay', `${-i * 1.8}s`);
+      item.style.setProperty('--sway', `${(i % 2 ? -1 : 1) * (20 + i * 3)}px`);
+      ambient.appendChild(item);
+    });
+
+    // Theme toggle; automatic theme follows the device until the visitor makes a choice.
+    const themeToggle = $('themeToggle');
+    const savedTheme = localStorage.getItem('date-letter-theme');
+    if (savedTheme === 'dark') document.body.classList.add('dark');
+    if (savedTheme === 'light') document.body.classList.add('light');
+    const updateThemeIcon = () => themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    updateThemeIcon();
+    themeToggle.addEventListener('click', () => {
+      const dark = !document.body.classList.contains('dark');
+      document.body.classList.toggle('dark', dark);
+      document.body.classList.toggle('light', !dark);
+      localStorage.setItem('date-letter-theme', dark ? 'dark' : 'light');
+      updateThemeIcon();
+    });
+
+    // Type the note, then reveal the date question.
+    const typeNote = $('typeNote');
+    const questionArea = $('questionArea');
+    let charIndex = 0;
+    function revealQuestion() {
+      questionArea.classList.add('ready'); questionArea.setAttribute('aria-hidden', 'false');
+      typeNote.querySelector('.cursor')?.remove();
+      placeNoButton();
+    }
+    function typeNext() {
+      if (charIndex < TEXTS.intro.length) {
+        typeNote.firstChild.textContent += TEXTS.intro.charAt(charIndex++);
+        window.setTimeout(typeNext, 31);
+      } else {
+        typeNote.querySelector('.cursor')?.remove();
+        window.setTimeout(revealQuestion, 380);
+      }
+    }
+    typeNote.append(document.createTextNode(''));
+    if (reduceMotion) { typeNote.textContent = TEXTS.intro; window.setTimeout(revealQuestion, 80); }
+    else { typeNote.append(Object.assign(document.createElement('span'), { className: 'cursor', 'aria-hidden': 'true' })); typeNext(); }
+
+    // The No button is a playful escapee. Positions are measured against the stage,
+    // constrained to its bounds, and rejected if they overlap Yes or the pointer.
+    const stage = $('buttonStage'), noButton = $('noButton'), yesButton = $('yesButton'), bubble = $('bubble');
+    let attempts = 0, teaseIndex = 0, lastDodge = 0;
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    function rectsOverlap(a, b, gap = 8) {
+      return a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap;
+    }
+    function placeNoButton(pointerX = -10000, pointerY = -10000) {
+      if (!questionArea.classList.contains('ready')) return;
+      const bounds = stage.getBoundingClientRect();
+      const noRect = noButton.getBoundingClientRect();
+      const yesRect = yesButton.getBoundingClientRect();
+      const maxX = Math.max(0, bounds.width - noRect.width);
+      const maxY = Math.max(0, bounds.height - noRect.height);
+      let chosen = null;
+      for (let i = 0; i < 80; i++) {
+        const x = Math.random() * maxX, y = Math.random() * maxY;
+        const candidate = { left: bounds.left + x, right: bounds.left + x + noRect.width, top: bounds.top + y, bottom: bounds.top + y + noRect.height };
+        const nearPointer = Math.hypot((candidate.left + candidate.right) / 2 - pointerX, (candidate.top + candidate.bottom) / 2 - pointerY) < 95;
+        if (!rectsOverlap(candidate, yesRect, 12) && !nearPointer) { chosen = { x, y }; break; }
+      }
+      if (!chosen) chosen = { x: maxX, y: maxY };
+      noButton.style.left = `${clamp(chosen.x, 0, maxX)}px`;
+      noButton.style.top = `${clamp(chosen.y, 0, maxY)}px`;
+    }
+    function dodge(pointerX, pointerY) {
+      const now = performance.now();
+      if (now - lastDodge < 180 || $('success').classList.contains('show')) return;
+      lastDodge = now; attempts++;
+      const scale = Math.max(.6, 1 - Math.max(0, attempts - 1) * .045);
+      noButton.style.transform = `scale(${scale})`;
+      yesButton.style.setProperty('--yes-scale', Math.min(2.2, 1 + attempts * .1));
+      bubble.textContent = TEXTS.noTeases[teaseIndex++ % TEXTS.noTeases.length];
+      bubble.classList.remove('show'); void bubble.offsetWidth; bubble.classList.add('show');
+      placeNoButton(pointerX, pointerY);
+      const nr = noButton.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      bubble.style.left = `${clamp(nr.left - sr.left, 0, sr.width - Math.min(180, sr.width))}px`;
+      bubble.style.top = `${clamp(nr.top - sr.top - 38, 0, sr.height - 28)}px`;
+      if (attempts >= 10) $('afterTen').classList.add('show');
+    }
+    function pointerNearNo(x, y) {
+      const r = noButton.getBoundingClientRect();
+      const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom);
+      if (Math.hypot(dx, dy) < 70) dodge(x, y);
+    }
+    document.addEventListener('pointermove', (event) => pointerNearNo(event.clientX, event.clientY), { passive: true });
+    noButton.addEventListener('pointerdown', (event) => { event.preventDefault(); dodge(event.clientX, event.clientY); });
+    noButton.addEventListener('touchstart', (event) => { event.preventDefault(); const t = event.changedTouches[0]; dodge(t.clientX, t.clientY); }, { passive: false });
+    noButton.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); dodge(event.clientX || innerWidth / 2, event.clientY || innerHeight / 2); });
+    window.addEventListener('resize', () => { if (questionArea.classList.contains('ready')) placeNoButton(); });
+
+    // Web Audio chime, only after the visitor intentionally presses Yes.
+    function playChime() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        [659.25, 783.99, 987.77].forEach((frequency, i) => {
+          const oscillator = ctx.createOscillator(), gain = ctx.createGain();
+          oscillator.type = 'sine'; oscillator.frequency.value = frequency;
+          gain.gain.setValueAtTime(.0001, ctx.currentTime + i * .13);
+          gain.gain.exponentialRampToValueAtTime(.11, ctx.currentTime + i * .13 + .025);
+          gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + i * .13 + .45);
+          oscillator.connect(gain); gain.connect(ctx.destination);
+          oscillator.start(ctx.currentTime + i * .13); oscillator.stop(ctx.currentTime + i * .13 + .46);
+        });
+        window.setTimeout(() => ctx.close(), 1300);
+      } catch (_) { /* Audio is a delight, not a requirement. */ }
+    }
+
+    // Canvas confetti and hearts, drawn from scratch with no dependencies.
+    const canvas = $('celebration'), ctx = canvas.getContext('2d');
+    let particles = [], animationFrame = 0;
+    function fitCanvas() { const dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    fitCanvas(); window.addEventListener('resize', fitCanvas);
+    function burst() {
+      const cx = innerWidth * (.28 + Math.random() * .44), cy = innerHeight * (.28 + Math.random() * .28);
+      const palette = ['#ff6f91', '#ffc857', '#f2a6c0', '#fff0a6', '#b58be8', '#ffffff'];
+      for (let i = 0; i < (reduceMotion ? 28 : 86); i++) {
+        const angle = Math.random() * Math.PI * 2, speed = 2 + Math.random() * (reduceMotion ? 3 : 7);
+        particles.push({ x:cx, y:cy, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed-2, gravity:.1+Math.random()*.08, size:3+Math.random()*5, life:75+Math.random()*45, maxLife:120, color:palette[Math.floor(Math.random()*palette.length)], heart:Math.random()>.52, spin:Math.random()*6 });
+      }
+      if (!animationFrame) drawParticles();
+    }
+    function drawParticles() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      particles = particles.filter(p => p.life-- > 0);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= .992; p.spin += .08;
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 24)); ctx.fillStyle = p.color;
+        if (p.heart) {
+          ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.spin);
+          const s = p.size * .7; ctx.beginPath(); ctx.moveTo(0,s*.35); ctx.bezierCurveTo(-s*1.1,-s*.35,-s*.65,-s*1.05,0,-s*.4); ctx.bezierCurveTo(s*.65,-s*1.05,s*1.1,-s*.35,0,s*.35); ctx.fill(); ctx.restore();
+        } else { ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.spin); ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65); ctx.restore(); }
+      }
+      ctx.globalAlpha = 1;
+      if (particles.length) animationFrame = requestAnimationFrame(drawParticles);
+      else { cancelAnimationFrame(animationFrame); animationFrame = 0; ctx.clearRect(0,0,innerWidth,innerHeight); }
+    }
+
+    // Live countdown to local Dhaka time.
+    const countdown = $('countdown');
+    const dateTimestamp = new Date(DATE_ISO).getTime();
+    function updateCountdown() {
+      let diff = dateTimestamp - Date.now();
+      if (Number.isNaN(diff)) { countdown.textContent = 'Our date is on the calendar 💕'; return; }
+      if (diff <= 0) { countdown.textContent = '⏳ Date night is here! 💕'; return; }
+      const days = Math.floor(diff / 86400000); diff %= 86400000;
+      const hours = Math.floor(diff / 3600000); diff %= 3600000;
+      const mins = Math.floor(diff / 60000);
+      countdown.textContent = TEXTS.countdown.replace('{TIME}', `${days} days ${hours} hours${days === 0 ? ` ${mins} minutes` : ''}`);
+    }
+    updateCountdown(); window.setInterval(updateCountdown, 60000);
+
+    // Download a small, standards-compliant calendar invitation.
+    function downloadCalendar() {
+      const start = new Date(DATE_ISO), end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      const utcStamp = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      const escapeICS = (value) => String(value).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+      const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//A Little Date Proposal//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:${Date.now()}-${Math.random().toString(36).slice(2)}@date-proposal`,`DTSTAMP:${utcStamp(new Date())}`,`DTSTART:${utcStamp(start)}`,`DTEND:${utcStamp(end)}`,`SUMMARY:${escapeICS(`A date with ${HER_NAME} 💕`)}`,`LOCATION:${escapeICS(DATE_PLACE)}`,`DESCRIPTION:${escapeICS('A little evening together. ' + DATE_TIME)}`,'END:VEVENT','END:VCALENDAR'];
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url; link.download = 'our-date.ics'; document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+    }
+    $('calendarButton').addEventListener('click', downloadCalendar);
+
+    $('yesButton').addEventListener('click', () => {
+      questionArea.style.display = 'none'; questionArea.setAttribute('aria-hidden', 'true');
+      $('success').classList.add('show'); $('success').setAttribute('aria-hidden', 'false');
+      playChime();
+      // Three celebration bursts, spaced out for a little extra magic.
+      burst(); window.setTimeout(burst, 380); window.setTimeout(burst, 780);
+      const lines = [TEXTS.letter, `— ${MY_NAME}`];
+      lines.forEach((line, i) => {
+        const span = document.createElement('span'); span.className = 'letter-line'; span.textContent = line; $('letter').appendChild(span);
+        window.setTimeout(() => span.classList.add('visible'), reduceMotion ? 0 : 450 + i * 700);
+      });
+      const message = encodeURIComponent(TEXTS.whatsapp);
+      const number = MY_WHATSAPP_NUMBER.replace(/\D/g, '');
+      $('whatsappLink').href = `https://wa.me/${number}?text=${message}`;
+    });
+  </script>
+</body>
+</html>
